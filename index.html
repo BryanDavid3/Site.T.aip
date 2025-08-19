@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>T.aip Sustentável</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    * {margin:0; padding:0; box-sizing:border-box; font-family:Arial, sans-serif;}
+    body {background:#f5f7fa; color:#333; line-height:1.5;}
+    header {background:#0a9396; color:white; padding:1rem; text-align:center;}
+    nav {display:flex; justify-content:center; gap:1rem; margin-top:0.5rem;}
+    nav a {color:white; text-decoration:none; font-weight:bold;}
+    nav a:hover{text-decoration:underline;}
+    .container {max-width:1100px; margin:auto; padding:1rem;}
+    section {background:white; padding:1.5rem; border-radius:10px; margin-bottom:1.5rem; box-shadow:0 2px 6px rgba(0,0,0,0.1);}
+    h2 {margin-bottom:1rem; color:#005f73;}
+    .grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:1rem;}
+    .card {background:#e0fbfc; padding:1rem; border-radius:8px; text-align:center;}
+    .highlight {font-size:1.4rem; font-weight:bold; color:#0a9396;}
+    footer {background:#001219; color:white; text-align:center; padding:1rem; margin-top:2rem;}
+    button {cursor:pointer;}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>T.aip Sustentável</h1>
+    <nav>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#fornecedores">Fornecedores</a>
+      <a href="#rotas">Rotas</a>
+      <a href="#emissoes">Emissões</a>
+      <a href="#reciclagem">Reciclagem</a>
+    </nav>
+  </header>
+
+  <div class="container">
+
+    <!-- Dashboard -->
+    <section id="dashboard">
+      <h2>Dashboard</h2>
+      <div class="grid">
+        <div class="card">
+          <p>CO₂ evitado</p>
+          <p class="highlight" id="co2-evitado">0 kg</p>
+        </div>
+        <div class="card">
+          <p>Árvores plantadas</p>
+          <p class="highlight" id="arvores">0</p>
+        </div>
+        <div class="card">
+          <p>Resíduos reciclados</p>
+          <p class="highlight" id="reciclagem">0 kg</p>
+        </div>
+      </div>
+      <canvas id="graficoDashboard" style="margin-top:1.5rem;"></canvas>
+    </section>
+
+    <!-- Fornecedores -->
+    <section id="fornecedores">
+      <h2>Fornecedores</h2>
+      <p>Exemplo de fornecedores próximos:</p>
+      <div class="grid">
+        <div class="card">Fornecedor A 🌱<br>Confiável ✅</div>
+        <div class="card">Fornecedor B ♻️<br>Confiável ✅</div>
+        <div class="card">Fornecedor C ⚠️<br>Em análise</div>
+      </div>
+    </section>
+
+    <!-- Rotas -->
+    <section id="rotas">
+      <h2>Rotas Ecológicas</h2>
+      <p>Opções de rota para reduzir emissões:</p>
+      <canvas id="graficoRotas"></canvas>
+    </section>
+
+    <!-- Emissões -->
+    <section id="emissoes">
+      <h2>Controle de Emissões</h2>
+      <p>Digite a distância percorrida (km):</p>
+      <input type="number" id="distancia" placeholder="Ex: 100" style="padding:0.5rem; width: 150px;">
+      <button onclick="calcularEmissoes()" style="padding:0.5rem; background:#0a9396; color:white; border:none; border-radius:5px;">Calcular</button>
+      <p id="resultado"></p>
+    </section>
+
+    <!-- Reciclagem -->
+    <section id="reciclagem">
+      <h2>Reciclagem</h2>
+      <p>Unidades que colaboraram para reciclagem:</p>
+      <canvas id="graficoReciclagem"></canvas>
+    </section>
+
+  </div>
+
+  <footer>
+    <p>T.aip © 2025 - Sustentabilidade em movimento</p>
+  </footer>
+
+  <script>
+    // Atualiza cards
+    document.getElementById("co2-evitado").textContent = "1.250 kg";
+    document.getElementById("arvores").textContent = "58";
+    document.getElementById("reciclagem").textContent = "415 kg";
+
+    // Gráfico Dashboard
+    new Chart(document.getElementById("graficoDashboard"), {
+      type: "bar",
+      data: {
+        labels: ["CO₂ evitado", "Árvores plantadas", "Reciclados"],
+        datasets: [{
+          data: [1250, 58, 415],
+          backgroundColor: ["#0a9396","#94d2bd","#ee9b00"]
+        }]
+      }
+    });
+
+    // Gráfico Rotas
+    new Chart(document.getElementById("graficoRotas"), {
+      type: "pie",
+      data: {
+        labels: ["Eco", "Rápida", "Segura"],
+        datasets: [{
+          data: [50, 30, 15],
+          backgroundColor: ["#0a9396","#ee9b00","#bb3e03"]
+        }]
+      }
+    });
+
+    // Gráfico Reciclagem
+    new Chart(document.getElementById("graficoReciclagem"), {
+      type: "line",
+      data: {
+        labels: ["Norte", "Sul", "Leste"],
+        datasets: [{
+          label: "Kg reciclados",
+          data: [120, 200, 95],
+          borderColor: "#0a9396",
+          fill: false,
+          tension: 0.3
+        }]
+      }
+    });
+
+    // Calcular emissões
+    function calcularEmissoes() {
+      const km = document.getElementById("distancia").value;
+      if (!km || km <= 0) {
+        document.getElementById("resultado").textContent = "Digite uma distância válida.";
+        return;
+      }
+      const co2 = km * 1.5;
+      const arvores = Math.ceil(km / 20);
+      document.getElementById("resultado").textContent =
+        `Emissão estimada: ${co2.toFixed(2)} kg CO₂ → Compensar com ${arvores} árvores.`;
+    }
+  </script>
+</body>
+</html>
